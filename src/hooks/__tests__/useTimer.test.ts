@@ -24,4 +24,20 @@ describe('useTimer', () => {
 
     jest.useRealTimers();
   });
+
+  test('Should not read the clock while rendering', () => {
+    const now = jest.spyOn(Date, 'now');
+
+    const { result, rerender } = renderHook(() => useTimer());
+    rerender();
+
+    expect(now).not.toHaveBeenCalled();
+
+    act(() => {
+      result.current.check();
+    });
+    expect(now).toHaveBeenCalledTimes(1);
+
+    now.mockRestore();
+  });
 });
