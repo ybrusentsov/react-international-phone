@@ -565,6 +565,26 @@ describe('PhoneInput', () => {
   });
 
   describe('disableDialCodeAndPrefix', () => {
+    test.each(['historyUndo', 'historyRedo'])(
+      'keeps the hidden dial code on %s',
+      (inputType) => {
+        const onChange = jest.fn();
+        render(
+          <PhoneInput
+            defaultCountry="us"
+            disableDialCodeAndPrefix
+            onChange={onChange}
+          />,
+        );
+        fireEvent.change(getInput(), { target: { value: '2015550123' } });
+        fireEvent.input(getInput(), { inputType, target: { value: '' } });
+        expect(getInput().value).toBe('(201) 555-0123');
+        expect(onChange.mock.calls[onChange.mock.calls.length - 1][0]).toBe(
+          '+12015550123',
+        );
+      },
+    );
+
     test('should return valid phone in onChange callback', async () => {
       const onChange = jest.fn();
 

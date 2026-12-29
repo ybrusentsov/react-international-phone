@@ -61,23 +61,12 @@ export const handleUserInput = (
   const userInput = e.target.value;
   const cursorPositionAfterInput = e.target.selectionStart ?? 0;
 
-  // ignore history events (history should be handled manually)
-  // only possible way to trigger native history event is to press ctrl+z on empty input
-  if (inputType?.includes('history')) {
-    return {
-      inputValue: phoneBeforeInput,
-      phone: toE164({ phone: phoneBeforeInput, prefix }),
-      cursorPosition: phoneBeforeInput.length,
-      country,
-    };
-  }
-
-  // ignore user input if typed non-digit character
+  // History is managed by the hook. Native undo/redo events can also fire
+  // on a non-empty field, whose displayed value may omit the dial code.
+  const isHistory = inputType?.includes('history');
   if (
-    isTyped &&
-    !isNumeric(lastTypedChar) &&
-    // allow type prefix when input value is empty
-    userInput !== prefix
+    isHistory ||
+    (isTyped && !isNumeric(lastTypedChar) && userInput !== prefix)
   ) {
     return {
       inputValue: phoneBeforeInput,
@@ -87,7 +76,9 @@ export const handleUserInput = (
           : phoneBeforeInput,
         prefix,
       }),
-      cursorPosition: cursorPositionAfterInput - (lastTypedChar?.length ?? 0),
+      cursorPosition: isHistory
+        ? phoneBeforeInput.length
+        : cursorPositionAfterInput - (lastTypedChar?.length ?? 0),
       country,
     };
   }
