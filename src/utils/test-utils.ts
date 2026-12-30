@@ -29,7 +29,7 @@ export const getCountrySelectorFlag = () =>
   screen.getByText((content, element) => {
     return (
       element?.tagName.toLowerCase() === 'img' &&
-      element?.parentElement?.tagName.toLowerCase() === 'div' &&
+      element?.parentElement?.tagName.toLowerCase() === 'span' &&
       element?.parentElement?.parentElement?.tagName.toLowerCase() === 'button'
     );
   }) as HTMLLIElement;
@@ -38,10 +38,10 @@ export const getDropdownArrow = () => {
   try {
     return screen.getByText((content, element) => {
       return (
-        element?.tagName.toLowerCase() === 'div' &&
+        element?.tagName.toLowerCase() === 'span' &&
         element?.className.includes('dropdown-arrow')
       );
-    }) as HTMLDivElement;
+    }) as HTMLSpanElement;
   } catch (error) {
     return null;
   }

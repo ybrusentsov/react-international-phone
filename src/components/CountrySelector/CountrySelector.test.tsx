@@ -24,6 +24,17 @@ describe('CountrySelector', () => {
     expect(getCountrySelector()).toBeVisible();
   });
 
+  test('wrap button content in a span', () => {
+    render(<CountrySelector selectedCountry="ua" />);
+
+    const buttonContent = getCountrySelector().firstElementChild;
+    expect(buttonContent?.tagName).toBe('SPAN');
+    expect(buttonContent).toHaveClass(
+      'react-international-phone-country-selector-button__button-content',
+    );
+    expect(getCountrySelector().querySelector('div')).toBeNull();
+  });
+
   test('render country flag', () => {
     const { rerender } = render(<CountrySelector selectedCountry="ua" />);
     expect(getCountrySelectorFlag()).toBeVisible();

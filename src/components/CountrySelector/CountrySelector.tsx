@@ -111,7 +111,7 @@ export const CountrySelector: React.FC<CountrySelectorProps> = React.memo(
       };
 
       const buttonContent = (
-        <div
+        <span
           className={buildClassNames({
             addPrefix: ['country-selector-button__button-content'],
             rawClassNames: [styleProps.buttonContentWrapperClassName],
@@ -134,7 +134,7 @@ export const CountrySelector: React.FC<CountrySelectorProps> = React.memo(
             }}
           />
           {!hideDropdown && (
-            <div
+            <span
               className={buildClassNames({
                 addPrefix: [
                   'country-selector-button__dropdown-arrow',
@@ -148,7 +148,7 @@ export const CountrySelector: React.FC<CountrySelectorProps> = React.memo(
               style={styleProps.dropdownArrowStyle}
             />
           )}
-        </div>
+        </span>
       );
       if (renderButtonWrapper) {
         return renderButtonWrapper({
